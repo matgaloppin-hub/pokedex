@@ -1,0 +1,22 @@
+@if (pokemon(); as p) {
+  <div class="about-section">
+    <table>
+      <tr>
+        <th>Taille</th>
+        <td>{{ p.height / 10 }} m</td>
+      </tr>
+      <tr>
+        <th>Poids</th>
+        <td>{{ p.weight / 10 }} kg</td>
+      </tr>
+      <tr>
+        <th>Types</th>
+        <td>
+          @for (t of p.types; track t.type.name) {
+            {{ t.type.name }}
+          }
+        </td>
+      </tr>
+    </table>
+  </div>
+}

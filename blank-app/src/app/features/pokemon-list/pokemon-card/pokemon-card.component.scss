@@ -1,0 +1,123 @@
+/* Variables de couleurs pour un code propre et maintenable */
+$color-pkm-blue: #2a75bb;   /* Bleu Logo */
+$color-pkm-yellow: #ffcb05; /* Jaune Logo */
+$color-pb-red: #ff0000;    /* Rouge Pokéball */
+$color-pb-black: #222222;  /* Noir Pokéball (légèrement adouci) */
+$color-pb-white: #ffffff;  /* Blanc Pokéball */
+$color-text: #333333;
+
+.pokemon-card {
+  background: $color-pb-white;
+  border: 4px solid $color-pb-black; /* Bordure noire style dessin animé */
+  border-radius: 20px;
+  position: relative;
+  transition: all 0.3s ease-in-out;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 220px;
+  box-shadow: 5px 5px 0px rgba(0,0,0,0.2); /* Ombre décalée style comic */
+
+  /* Effet de survol professionnel */
+  &:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 10px 10px 0px rgba(0,0,0,0.1);
+    border-color: $color-pkm-blue; /* La bordure devient bleue au survol */
+  }
+
+  /* Badge ID en haut à gauche (Rouge Pokéball) */
+  .id-badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: $color-pb-red;
+    color: $color-pb-white;
+    padding: 5px 12px;
+    border-bottom-right-radius: 15px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    z-index: 10;
+    border-right: 3px solid $color-pb-black;
+    border-bottom: 3px solid $color-pb-black;
+  }
+
+  /* Zone Image : Fond style Pokéball (Séparation Rouge/Blanc) */
+  .image-container {
+    padding: 20px;
+    position: relative;
+    height: 160px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Le dégradé crée l'effet Pokéball : haut rouge, bas blanc, ligne noire */
+    background: linear-gradient(
+      180deg,
+      $color-pb-red 0%,
+      $color-pb-red 47%,
+      $color-pb-black 47%,
+      $color-pb-black 53%,
+      $color-pb-white 53%,
+      $color-pb-white 100%
+    );
+
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); /* Ombre sous le Pokémon */
+    }
+  }
+
+  /* Zone d'information (Bas de la carte) */
+  .info-section {
+    padding: 15px;
+    text-align: center;
+    background: $color-pb-white;
+    border-top: 4px solid $color-pb-black; /* Séparation nette */
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    .pokemon-name {
+      text-transform: capitalize;
+      margin: 0 0 15px 0;
+      color: $color-pkm-blue; /* Nom en bleu logo */
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      /* Petite ombre de texte pour le style */
+      text-shadow: 1px 1px 0 $color-pb-white, 2px 2px 0 rgba(0,0,0,0.1);
+    }
+
+    /* Bouton d'ajout : Jaune et Bleu Logo */
+    .add-btn {
+      background: $color-pkm-yellow;
+      border: 3px solid $color-pb-black;
+      color: $color-pb-black;
+      padding: 8px 15px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px; /* Espace entre l'icône et le texte */
+
+      &:hover {
+        background: $color-pkm-blue;
+        color: $color-pkm-yellow;
+        transform: scale(1.05);
+      }
+
+      /* Style pour l'icône (si tu utilises FontAwesome par exemple) */
+      i {
+        font-size: 1rem;
+      }
+    }
+  }
+}

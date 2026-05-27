@@ -1,0 +1,60 @@
+@if (isLoading()) {
+  <app-loader></app-loader>
+} @else if (pokemon(); as p) {
+  <div class="detail-container">
+
+    <a class="back-link" routerLink="/">← Retour au Pokédex</a>
+
+    <div class="detail-header"
+      [style.--type-color]="p.types[0].type.name | typeColor"
+      [attr.data-id]="p.id">
+
+      <div class="img-circle">
+        <img
+          [src]="p.sprites.other['official-artwork'].front_default"
+          [alt]="p.name"
+        />
+      </div>
+
+      <div class="detail-meta">
+        <span class="id-badge">#{{ p.id }}</span>
+        <h1>{{ p.name }}</h1>
+
+        <div class="types">
+          @for (t of p.types; track t.type.name) {
+            <span class="type-badge" [style.background-color]="t.type.name | typeColor">
+              {{ t.type.name }}
+            </span>
+          }
+        </div>
+
+        <div class="measures">
+          <div>
+            <strong>Taille</strong>
+            <span>{{ p.height / 10 }} m</span>
+          </div>
+          <div>
+            <strong>Poids</strong>
+            <span>{{ p.weight / 10 }} kg</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="add-btn" (click)="addToTeam()">+ Équipe</button>
+
+    </div>
+
+    <nav class="detail-nav">
+      <a routerLink="about" routerLinkActive="active">À propos</a>
+      <a routerLink="stats" routerLinkActive="active">Statistiques</a>
+    </nav>
+
+    <router-outlet></router-outlet>
+
+  </div>
+}
+
+<app-notification
+  [message]="notifMessage()"
+  [success]="notifSuccess()"
+/>

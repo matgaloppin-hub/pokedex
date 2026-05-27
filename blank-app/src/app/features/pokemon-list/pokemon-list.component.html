@@ -1,0 +1,24 @@
+<div class="list-container">
+  <header class="list-header">
+    <h1>Pokédex</h1>
+    <app-search-bar (search)="onSearch($event)"></app-search-bar>
+    <a routerLink="/team" class="team-btn">
+      Mon équipe
+      <span class="team-btn-badge">{{ teamSize() }}/6</span>
+    </a>
+  </header>
+
+  @if (isLoading()) {
+    <app-loader></app-loader>
+  } @else {
+    <div class="grid-layout">
+      @for (p of filteredList(); track p.id) {
+        <app-pokemon-card [pokemon]="p"></app-pokemon-card>
+      } @empty {
+        <div class="no-results">
+          <p>Aucun Pokémon ne correspond à votre recherche.</p>
+        </div>
+      }
+    </div>
+  }
+</div>

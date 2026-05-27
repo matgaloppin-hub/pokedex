@@ -1,0 +1,17 @@
+@if (pokemon(); as p) {
+  <div class="stats-section">
+    @for (stat of p.stats; track stat.stat.name) {
+      <div class="stat-row" [style.--color]="p.types[0].type.name | typeColor">
+        <span class="stat-name">{{ stat.stat.name }}</span>
+        <span class="stat-value">{{ stat.base_stat }}</span>
+        <div class="stat-bar">
+          <div
+            class="stat-fill"
+            [style.width.%]="(stat.base_stat / 255) * 100"
+            [style.background-color]="p.types[0].type.name | typeColor"
+          ></div>
+        </div>
+      </div>
+    }
+  </div>
+}
