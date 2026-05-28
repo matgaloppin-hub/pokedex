@@ -1,0 +1,6 @@
+@if (visible()) {
+  <div class="notif" [class.success]="success()" [class.error]="!success()">
+    <span class="notif-icon">{{ success() ? '✓' : '✕' }}</span>
+    <span class="notif-message">{{ message() }}</span>
+  </div>
+}

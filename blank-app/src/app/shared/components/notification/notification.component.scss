@@ -1,0 +1,43 @@
+.notif {
+  position: fixed;
+  top: 28px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  z-index: 1000;
+  animation: slide-in 0.25s ease;
+
+  &.success {
+    background: #78C850;
+    color: white;
+    border: 2px solid #5a9e38;
+  }
+
+  &.error {
+    background: #F08030;
+    color: white;
+    border: 2px solid #c45e10;
+  }
+
+  .notif-icon {
+    font-size: 16px;
+    font-weight: 900;
+  }
+
+  .notif-message {
+    font-family: var(--font-pixel);
+    font-size: 8px;
+    line-height: 1.6;
+  }
+}
+
+@keyframes slide-in {
+  from { transform: translateY(-20px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}

@@ -1,0 +1,200 @@
+.team-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  font-family: var(--font-body);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6890F0;
+  text-decoration: none;
+  margin-bottom: 20px;
+
+  &:hover { text-decoration: underline; }
+}
+
+.team-title {
+  font-family: var(--font-pixel);
+  font-size: 20px;
+  color: #2a75bb;
+  margin-bottom: 28px;
+}
+
+// --- Formulaire ---
+.team-form-card {
+  background: #fffdf0;
+  border: 2px solid #ffcb0550;
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 32px;
+
+  h2 {
+    font-family: var(--font-pixel);
+    font-size: 11px;
+    color: #2a75bb;
+    margin-bottom: 16px;
+  }
+}
+
+.team-name-saved {
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  color: #78C850;
+  margin-bottom: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+
+  input {
+    padding: 10px 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.2s;
+
+    &:focus { border-color: #ffcb05; }
+    &.invalid { border-color: #F08030; }
+  }
+
+  .error {
+    font-size: 11px;
+    font-weight: 700;
+    color: #F08030;
+  }
+}
+
+button[type='submit'] {
+  padding: 10px 24px;
+  background: #ffcb05;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: #2a3a00;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 203, 5, 0.4);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+// --- Grille des slots ---
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.slot {
+  border-radius: 16px;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+
+  &.empty {
+    border: 2px dashed #e0e0e0;
+    gap: 8px;
+
+    .slot-number {
+      font-family: var(--font-pixel);
+      font-size: 24px;
+      color: #e0e0e0;
+    }
+
+    .empty-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ccc;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+
+  &.filled {
+    border: 2px solid color-mix(in srgb, var(--type-color) 30%, transparent);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--type-color) 10%, transparent), transparent);
+    padding: 16px 12px 12px;
+    gap: 6px;
+
+    img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.15));
+    }
+
+    .slot-id {
+      font-family: var(--font-pixel);
+      font-size: 9px;
+      color: var(--type-color);
+    }
+
+    .slot-name {
+      font-family: var(--font-pixel);
+      font-size: 10px;
+      text-transform: capitalize;
+    }
+
+    .slot-types {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .type-badge {
+      padding: 3px 10px;
+      border-radius: 20px;
+      color: white;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+  }
+}
+
+.remove-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,0.08);
+  color: #888;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover {
+    background: #F08030;
+    color: white;
+  }
+}

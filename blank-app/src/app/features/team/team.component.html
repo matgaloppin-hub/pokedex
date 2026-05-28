@@ -1,0 +1,66 @@
+<div class="team-container">
+  <a class="back-link" routerLink="/">← Retour au Pokédex</a>
+
+  <h1 class="team-title">Mon Équipe</h1>
+
+  <div class="team-form-card">
+    <h2>Nommer mon équipe</h2>
+
+    @if (teamName()) {
+      <p class="team-name-saved">{{ teamName() }}</p>
+    }
+
+    <form [formGroup]="teamForm" (ngSubmit)="onSubmit()">
+      <div class="form-field">
+        <input
+          formControlName="teamName"
+          placeholder="Ex: Les Pokémon de feu..."
+          [class.invalid]="teamForm.controls.teamName.invalid && teamForm.controls.teamName.touched"
+        />
+
+        <!-- Affichage des messages d'erreur nom d'équipe -->
+        @if (teamForm.controls.teamName.touched) {
+          @if (teamForm.controls.teamName.hasError('required')) {
+            <span class="error">Le nom est obligatoire.</span>
+          } @else if (teamForm.controls.teamName.hasError('minlength')) {
+            <span class="error">Minimum 3 caractères.</span>
+          } @else if (teamForm.controls.teamName.hasError('maxlength')) {
+            <span class="error">Maximum 20 caractères.</span>
+          }
+        }
+      </div>
+      <button type="submit" [disabled]="teamForm.invalid">Valider</button>
+    </form>
+  </div>
+
+  <!-- Affichage des slots -->
+  <div class="slots-grid">
+    @for (slot of slots; track slot) {
+      @if (team()[slot]; as pokemon) {
+        <div class="slot filled" [style.--type-color]="pokemon.types[0].type.name | typeColor">
+          <button class="remove-btn" (click)="removeFromTeam(pokemon)">✕</button>
+
+          <img
+            [src]="pokemon.sprites.other['official-artwork'].front_default"
+            [alt]="pokemon.name"
+          />
+          <span class="slot-id">#{{ pokemon.id }}</span>
+          <span class="slot-name">{{ pokemon.name }}</span>
+          <div class="slot-types">
+            @for (t of pokemon.types; track t.type.name) {
+              <span class="type-badge" [style.background-color]="t.type.name | typeColor">
+                {{ t.type.name }}
+              </span>
+            }
+          </div>
+        </div>
+      } @else {
+        <div class="slot empty">
+          <span class="slot-number">{{ slot + 1 }}</span>
+          <span class="empty-label">Vide</span>
+        </div>
+      }
+    }
+  </div>
+</div>
+<app-notification [message]="notifMessage()" [success]="notifSuccess()" />

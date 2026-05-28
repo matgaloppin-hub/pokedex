@@ -1,0 +1,12 @@
+<div class="search-container">
+  <input 
+    type="text" 
+    [formControl]="searchControl" 
+    placeholder="Rechercher un Pokémon..."
+    list="pokemon-suggestions"
+    aria-label="Rechercher un Pokémon"
+    class="search-input"
+  >
+  <datalist id="pokemon-suggestions">
+    </datalist>
+</div>
